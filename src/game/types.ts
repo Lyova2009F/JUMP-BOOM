@@ -20,7 +20,7 @@ export interface PlayerProgress {
   totalStomps: number;
 }
 
-export type PlatformType = 'static' | 'spring' | 'crumbly' | 'moving' | 'ghost';
+export type PlatformType = 'static' | 'spring' | 'crumbly' | 'moving' | 'ghost' | 'portal';
 
 export type EnemyType = 'spiky' | 'blob';
 
@@ -37,6 +37,8 @@ export interface HudSnapshot {
   magnetRatio: number; // 0 to 1
   biomeName: string;
   isDarkBiome: boolean;
+  cosmicWind: number; // -1 to 1
+  lowGravityActive: boolean;
 }
 
 export interface RunResult {

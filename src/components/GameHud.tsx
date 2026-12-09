@@ -141,8 +141,18 @@ export const GameHud: React.FC<GameHudProps> = ({
       {/* Bottom HUD Bar: Dash Charge & Active Buffs */}
       <div className="relative z-10 flex items-end justify-between p-4 sm:p-6">
         <div className="flex flex-col gap-2">
-          {/* Active buffs */}
-          <div className="flex items-center gap-4 text-xs font-bold">
+          {/* Active buffs & 4000m+ cosmic anomalies */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-bold">
+            {hud.lowGravityActive && (
+              <span className="font-mono-tabular text-violet-300">
+                {t.lowGravityLabel}
+              </span>
+            )}
+            {Math.abs(hud.cosmicWind) > 0.15 && (
+              <span className="font-mono-tabular text-cyan-300">
+                {t.cosmicWindLabel} {hud.cosmicWind > 0 ? '→' : '←'}
+              </span>
+            )}
             {hud.activeShield && (
               <span className="flex items-center gap-1 text-emerald-500">
                 <Shield className="h-4 w-4" />

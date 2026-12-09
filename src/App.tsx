@@ -61,6 +61,8 @@ export default function App() {
     magnetRatio: 0,
     biomeName: getTranslations(detectInitialLanguage()).biomes[0],
     isDarkBiome: false,
+    cosmicWind: 0,
+    lowGravityActive: false,
   }));
   const [lastResult, setLastResult] = useState<RunResult | null>(null);
 

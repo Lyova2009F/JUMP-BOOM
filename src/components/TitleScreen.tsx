@@ -134,8 +134,14 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
       </div>
 
-      {/* Center bespoke SVG Title Lockup + Primary CTA */}
-      <div className="mx-auto flex max-w-lg flex-col items-center text-center -mt-16 sm:-mt-24">
+      {/* Center bespoke Avatar + SVG Title Lockup + Primary CTA */}
+      <div className="mx-auto flex max-w-lg flex-col items-center text-center -mt-10 sm:-mt-16">
+        <img
+          src="./avatar.jpg"
+          alt={t.gameTitle}
+          referrerPolicy="no-referrer"
+          className="mb-3 h-16 w-16 rounded-2xl border-2 border-zinc-900 object-cover shadow-[0_4px_0_rgba(24,24,27,1)] sm:h-20 sm:w-20"
+        />
         <svg
           viewBox="0 0 420 118"
           className="w-full max-w-[360px] sm:max-w-[420px] select-none drop-shadow-[0_4px_0_rgba(24,24,27,1)]"

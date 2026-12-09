@@ -91,6 +91,9 @@ export class GameEngine {
   private magnetTimer = 0;
   private magnetMax = 5;
   private hasShield = false;
+  private cosmicWind = 0; // -1 to 1 above 4000m
+  private cosmicBannerShown = false;
+  private warpFlashTimer = 0;
 
   // Run stats
   private runCoins = 0;
@@ -116,6 +119,7 @@ export class GameEngine {
   private particles: RenderParticle[] = [];
   private floatingLabels: FloatingLabel[] = [];
   private bgShapes: BgShape[] = [];
+  private windStreaks: Array<{ x: number; y: number; len: number; speed: number }> = [];
   private highestSpawnedY = 0;
 
   // Callbacks
@@ -207,6 +211,9 @@ export class GameEngine {
     this.lastPlatformId = -1;
     this.lastMilestone = 0;
     this.lastSpawnedPlatformType = 'static';
+    this.cosmicWind = 0;
+    this.cosmicBannerShown = false;
+    this.warpFlashTimer = 0;
     this.shakeTimer = 0;
     this.hitstopTimer = 0;
 
@@ -281,6 +288,15 @@ export class GameEngine {
         kind: kinds[i % kinds.length],
         rot: Math.random() * Math.PI * 2,
         parallax: 0.15 + Math.random() * 0.25,
+      });
+    }
+    this.windStreaks = [];
+    for (let i = 0; i < 18; i++) {
+      this.windStreaks.push({
+        x: Math.random(),
+        y: Math.random(),
+        len: 36 + Math.random() * 68,
+        speed: 0.45 + Math.random() * 0.55,
       });
     }
   }
@@ -489,6 +505,30 @@ export class GameEngine {
       this.spawnBurst(this.px, this.py, '#38BDF8', 14);
     }
 
+    if (this.warpFlashTimer > 0) {
+      this.warpFlashTimer = Math.max(0, this.warpFlashTimer - dt);
+    }
+
+    const activeMetersBefore = Math.floor(this.maxHeightPx / PIXELS_PER_METER);
+    const cosmicActive = activeMetersBefore >= 4000;
+
+    if (cosmicActive) {
+      const cycleLen = 7.5;
+      const cycleIdx = Math.floor(this.elapsed / cycleLen);
+      const cyclePos = this.elapsed % cycleLen;
+      if (cyclePos < 5.0) {
+        const dir = cycleIdx % 2 === 0 ? 1 : -1;
+        this.cosmicWind = dir * Math.sin((cyclePos / 5.0) * Math.PI);
+      } else {
+        this.cosmicWind = 0;
+      }
+      for (const ws of this.windStreaks) {
+        ws.x = (ws.x + this.cosmicWind * ws.speed * dt + 1) % 1;
+      }
+    } else {
+      this.cosmicWind = 0;
+    }
+
     // Horizontal movement
     const moveDir =
       this.touchMoveDir !== 0
@@ -497,6 +537,9 @@ export class GameEngine {
     const targetVx = moveDir * 440;
     const accel = moveDir !== 0 ? 16 : 11;
     this.vx += (targetVx - this.vx) * Math.min(1, dt * accel);
+    if (cosmicActive && Math.abs(this.cosmicWind) > 0.05) {
+      this.vx += this.cosmicWind * 210 * dt;
+    }
     this.px += this.vx * dt;
 
     // Horizontal wrap-around
@@ -506,7 +549,8 @@ export class GameEngine {
       this.px = -PLAYER_SIZE * 0.4;
     }
 
-    // Vertical physics
+    // Vertical physics (Low-G kicks in past 4000m)
+    const effectiveGravity = cosmicActive ? GRAVITY * 0.82 : GRAVITY;
     if (this.jetpackTimer > 0) {
       this.jetpackTimer = Math.max(0, this.jetpackTimer - dt);
       this.jetpackCooldownUntilApex = true;
@@ -533,7 +577,7 @@ export class GameEngine {
         });
       }
     } else {
-      this.vy += GRAVITY * dt;
+      this.vy += effectiveGravity * dt;
       if (this.jetpackCooldownUntilApex && this.vy >= 0) {
         this.jetpackCooldownUntilApex = false;
       }
@@ -555,21 +599,38 @@ export class GameEngine {
     }
     const heightMeters = Math.floor(this.maxHeightPx / PIXELS_PER_METER);
 
-    // Milestone banner every 500m
-    const milestoneStep = Math.floor(heightMeters / 500) * 500;
-    if (milestoneStep >= 500 && milestoneStep > this.lastMilestone) {
-      this.lastMilestone = milestoneStep;
-      soundEngine.playMilestone();
-      const biome = getBiomeVisuals(heightMeters, this.lang);
+    // 4000m New Mechanic Unlock Banner OR regular 500m milestone banner
+    if (heightMeters >= 4000 && !this.cosmicBannerShown) {
+      this.cosmicBannerShown = true;
+      this.lastMilestone = Math.max(this.lastMilestone, 4000);
+      soundEngine.playCosmicUnlock();
       const t = getTranslations(this.lang);
+      this.shakeTimer = 0.18;
+      this.shakeIntensity = 6;
       this.floatingLabels.push({
         x: ARENA_WIDTH / 2,
-        y: this.py - 120,
-        text: `${milestoneStep} ${t.unitMeter} — ${biome.name}!`,
-        color: '#F59E0B',
+        y: this.py - 125,
+        text: t.cosmicModeBanner,
+        color: '#22D3EE',
         life: 0,
-        maxLife: 1.6,
+        maxLife: 2.2,
       });
+    } else {
+      const milestoneStep = Math.floor(heightMeters / 500) * 500;
+      if (milestoneStep >= 500 && milestoneStep > this.lastMilestone) {
+        this.lastMilestone = milestoneStep;
+        soundEngine.playMilestone();
+        const biome = getBiomeVisuals(heightMeters, this.lang);
+        const t = getTranslations(this.lang);
+        this.floatingLabels.push({
+          x: ARENA_WIDTH / 2,
+          y: this.py - 120,
+          text: `${milestoneStep} ${t.unitMeter} — ${biome.name}!`,
+          color: '#F59E0B',
+          life: 0,
+          maxLife: 1.6,
+        });
+      }
     }
 
     const virtualH = this.getVirtualHeight();
@@ -646,6 +707,25 @@ export class GameEngine {
             this.shakeTimer = 0.1;
             this.shakeIntensity = 4;
             this.spawnBurst(this.px, p.y, '#10B981', 16);
+          } else if (p.type === 'portal') {
+            const t = getTranslations(this.lang);
+            this.vy = BASE_JUMP_VY * jumpMult * 1.45;
+            this.py -= 110;
+            this.warpFlashTimer = 0.35;
+            const warpBonus = 5 * this.combo;
+            this.runCoins += warpBonus;
+            soundEngine.playWarp();
+            this.shakeTimer = 0.14;
+            this.shakeIntensity = 6;
+            this.spawnBurst(this.px, p.y, '#22D3EE', 20);
+            this.floatingLabels.push({
+              x: this.px,
+              y: p.y - 40,
+              text: t.warpBoostLabel,
+              color: '#22D3EE',
+              life: 0,
+              maxLife: 1.0,
+            });
           } else {
             this.vy = BASE_JUMP_VY * jumpMult;
             soundEngine.playBounce(this.combo);
@@ -886,7 +966,9 @@ export class GameEngine {
       // Choose primary solid/reachable platform type (never two ghost platforms in a row)
       let type: PlatformType = 'static';
       const roll = Math.random();
-      if (roll < 0.09) {
+      if (currentMeters >= 4000 && roll < 0.15) {
+        type = 'portal';
+      } else if (roll < (currentMeters >= 4000 ? 0.23 : 0.09)) {
         type = 'spring';
       } else if (currentMeters > 180 && roll < 0.09 + 0.16 + difficulty * 0.24) {
         type = 'moving';
@@ -951,7 +1033,7 @@ export class GameEngine {
           collected: false,
           bobPhase: Math.random() * Math.PI * 2,
         });
-      } else if (itemRoll > 0.935 && type !== 'spring') {
+      } else if (itemRoll > 0.935 && type !== 'spring' && type !== 'portal') {
         const powerRoll = Math.random();
         const pType: PowerUpType =
           powerRoll < 0.34 ? 'jetpack' : powerRoll < 0.67 ? 'shield' : 'magnet';
@@ -1038,8 +1120,10 @@ export class GameEngine {
     const dashQuantized = Math.round(dashCharge * 20);
     const jetQuantized = Math.round((this.jetpackTimer / Math.max(1, this.jetpackMax)) * 20);
     const magQuantized = Math.round((this.magnetTimer / Math.max(1, this.magnetMax)) * 20);
+    const lowGravityActive = height >= 4000;
+    const windDir = Math.abs(this.cosmicWind) > 0.15 ? (this.cosmicWind > 0 ? 1 : -1) : 0;
 
-    const hash = `${this.lang}|${height}|${this.runCoins}|${this.combo}|${dashQuantized}|${this.hasShield}|${jetQuantized}|${magQuantized}|${biome.name}`;
+    const hash = `${this.lang}|${height}|${this.runCoins}|${this.combo}|${dashQuantized}|${this.hasShield}|${jetQuantized}|${magQuantized}|${biome.name}|${lowGravityActive}|${windDir}`;
     if (!force && hash === this.lastHudHash) return;
     this.lastHudHash = hash;
 
@@ -1054,6 +1138,8 @@ export class GameEngine {
       magnetRatio: this.magnetTimer > 0 ? this.magnetTimer / this.magnetMax : 0,
       biomeName: biome.name,
       isDarkBiome: biome.isDark,
+      cosmicWind: this.cosmicWind,
+      lowGravityActive,
     });
   }
 
@@ -1112,6 +1198,24 @@ export class GameEngine {
         ctx.lineTo(-s.size / 2, s.size / 2);
         ctx.closePath();
         ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 2b. Solar Wind Streaks above 4000m
+    if (this.mode === 'PLAYING' && currentHeight >= 4000 && Math.abs(this.cosmicWind) > 0.08) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(34, 211, 238, ${Math.min(0.45, Math.abs(this.cosmicWind) * 0.42)})`;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      for (const ws of this.windStreaks) {
+        const sx = ws.x * this.viewportW;
+        const sy = ws.y * this.viewportH;
+        const dir = this.cosmicWind >= 0 ? 1 : -1;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + dir * ws.len, sy);
+        ctx.stroke();
       }
       ctx.restore();
     }
@@ -1193,12 +1297,12 @@ export class GameEngine {
       drawEnemy(ctx, e, this.elapsed);
     }
 
-    // Dash trail silhouette
-    if (this.dashActiveTimer > 0) {
+    // Dash or Warp trail silhouette
+    if (this.dashActiveTimer > 0 || this.warpFlashTimer > 0) {
       const skinDef = SKIN_DEFS.find((s) => s.id === this.progress.activeSkin) || SKIN_DEFS[0];
       ctx.save();
-      ctx.globalAlpha = 0.35;
-      ctx.fillStyle = skinDef.trail;
+      ctx.globalAlpha = this.warpFlashTimer > 0 ? 0.5 : 0.35;
+      ctx.fillStyle = this.warpFlashTimer > 0 ? '#22D3EE' : skinDef.trail;
       ctx.beginPath();
       ctx.arc(this.px - this.vx * 0.03, this.py - this.vy * 0.03, PLAYER_SIZE * 0.48, 0, Math.PI * 2);
       ctx.fill();

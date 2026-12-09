@@ -570,6 +570,9 @@ export function drawPlatform(
   } else if (p.type === 'spring') {
     fill = '#34D399';
     bottomShade = '#059669';
+  } else if (p.type === 'portal') {
+    fill = '#22D3EE';
+    bottomShade = '#A855F7';
   }
 
   // Spring coil on top
@@ -638,6 +641,24 @@ export function drawPlatform(
     ctx.lineTo(px + p.w - 6, cy);
     ctx.lineTo(px + p.w - 10, cy + 3);
     ctx.stroke();
+  } else if (p.type === 'portal') {
+    // Glowing upward warp chevrons & orbiting neon ring
+    const pulse = 0.7 + Math.sin(time * 9 + p.id) * 0.3;
+    ctx.strokeStyle = `rgba(34, 211, 238, ${0.45 * pulse})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(cx, py - 4, p.w * 0.44, 7, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#18181B';
+    ctx.lineWidth = 2;
+    for (const dx of [-12, 0, 12]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + dx - 4, cy + 2);
+      ctx.lineTo(cx + dx, cy - 3);
+      ctx.lineTo(cx + dx + 4, cy + 2);
+      ctx.stroke();
+    }
   } else {
     // Cute calm eyes
     ctx.beginPath();

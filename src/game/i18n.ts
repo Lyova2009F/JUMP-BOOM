@@ -226,7 +226,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
       dashCooldown: {
         name: 'Turbo Dash',
         description: 'Recharges your mid-air dash faster.',
-        effect: (l) => `${(3.2 - l * 0.35).toFixed(1)}s cooldown`,
+        effect: (l) => `${(9.6 - l * 1.05).toFixed(1)}s cooldown`,
       },
       magnetDuration: {
         name: 'Coin Magnet',
@@ -343,7 +343,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
       dashCooldown: {
         name: 'Турбо-рывок',
         description: 'Ускоряет перезарядку воздушного рывка (Пробел).',
-        effect: (l) => `${(3.2 - l * 0.35).toFixed(1)} сек откат`,
+        effect: (l) => `${(9.6 - l * 1.05).toFixed(1)} сек откат`,
       },
       magnetDuration: {
         name: 'Магнитное поле',
@@ -446,7 +446,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
     biomes: ['纸韵清晨', '薄荷微风', '落日蜜桃', '暮色霓虹', '深邃太空', '几何奇点'],
     upgrades: {
       jumpPower: { name: '弹簧脚跟', description: '提升每次向上的弹跳高度。', effect: (l) => `高度 +${l * 6}%` },
-      dashCooldown: { name: '涡轮冲刺', description: '缩短空中冲刺冷却时间。', effect: (l) => `冷却 ${(3.2 - l * 0.35).toFixed(1)} 秒` },
+      dashCooldown: { name: '涡轮冲刺', description: '缩短空中冲刺冷却时间。', effect: (l) => `冷却 ${(9.6 - l * 1.05).toFixed(1)} 秒` },
       magnetDuration: { name: '强力磁场', description: '延长金币磁铁时间并扩大范围。', effect: (l) => `持续 ${5 + l * 2} 秒` },
       jetpackDuration: { name: '火箭燃料', description: '让喷气背包带你飞得更久。', effect: (l) => `飞行 ${(2.4 + l * 0.45).toFixed(1)} 秒` },
       startBoost: { name: '超级起跳', description: '每局开始直接获得强力上升爆发。', effect: (l) => (l === 0 ? '普通开局' : `开局 +${l * 90} 米`) },
@@ -536,7 +536,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
     biomes: ['ペーパー朝', 'ミントの風', 'サンセット桃', 'トワイライト', 'ディープ宇宙', 'シンギュラリティ'],
     upgrades: {
       jumpPower: { name: 'バネのかかと', description: 'ジャンプの上昇力をアップ。', effect: (l) => `高さ +${l * 6}%` },
-      dashCooldown: { name: 'ターボダッシュ', description: '空中ダッシュの再使用が速くなる。', effect: (l) => `待機 ${(3.2 - l * 0.35).toFixed(1)}秒` },
+      dashCooldown: { name: 'ターボダッシュ', description: '空中ダッシュの再使用が速くなる。', effect: (l) => `待機 ${(9.6 - l * 1.05).toFixed(1)}秒` },
       magnetDuration: { name: 'コイン磁石', description: 'コインを引き寄せる時間と範囲がアップ。', effect: (l) => `効果 ${5 + l * 2}秒` },
       jetpackDuration: { name: 'ロケット燃料', description: 'ジェットパックの飛行時間を延長。', effect: (l) => `飛行 ${(2.4 + l * 0.45).toFixed(1)}秒` },
       startBoost: { name: 'スタートダッシュ', description: '開始直後にスーパー大ジャンプで発射！', effect: (l) => (l === 0 ? '通常スタート' : `開幕 +${l * 90}m`) },
@@ -626,7 +626,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
     biomes: ['페이퍼 아침', '민트 산들바람', '선셋 피치', '황혼 네온', '깊은 우주', '특이점'],
     upgrades: {
       jumpPower: { name: '스프링 발꿈치', description: '매 점프마다 더 높이 뛰어오릅니다.', effect: (l) => `점프 +${l * 6}%` },
-      dashCooldown: { name: '터보 대시', description: '공중 대시 재사용 대기시간을 줄입니다.', effect: (l) => `쿨타임 ${(3.2 - l * 0.35).toFixed(1)}초` },
+      dashCooldown: { name: '터보 대시', description: '공중 대시 재사용 대기시간을 줄입니다.', effect: (l) => `쿨타임 ${(9.6 - l * 1.05).toFixed(1)}초` },
       magnetDuration: { name: '코인 자석', description: '코인을 끌어당기는 시간과 범위를 늘립니다.', effect: (l) => `${5 + l * 2}초 유지` },
       jetpackDuration: { name: '로켓 연료', description: '제트팩 비행 시간을 늘려줍니다.', effect: (l) => `${(2.4 + l * 0.45).toFixed(1)}초 비행` },
       startBoost: { name: '메가 스타트', description: '게임 시작 시 강력한 슈퍼 점프로 출발합니다.', effect: (l) => (l === 0 ? '기본 출발' : `시작 +${l * 90}m`) },
@@ -716,7 +716,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
     biomes: ['Mañana de Papel', 'Brisa Menta', 'Ocaso Durazno', 'Neón Crepuscular', 'Espacio Profundo', 'Singularidad'],
     upgrades: {
       jumpPower: { name: 'Talones de Resorte', description: 'Aumenta la altura de cada rebote.', effect: (l) => `+${l * 6}% salto` },
-      dashCooldown: { name: 'Turbo Impulso', description: 'Recarga más rápido el impulso aéreo.', effect: (l) => `${(3.2 - l * 0.35).toFixed(1)}s recarga` },
+      dashCooldown: { name: 'Turbo Impulso', description: 'Recarga más rápido el impulso aéreo.', effect: (l) => `${(9.6 - l * 1.05).toFixed(1)}s recarga` },
       magnetDuration: { name: 'Campo Magnético', description: 'Atrae monedas por más tiempo y distancia.', effect: (l) => `${5 + l * 2}s activo` },
       jetpackDuration: { name: 'Combustible Cohete', description: 'Alarga el vuelo del propulsor.', effect: (l) => `${(2.4 + l * 0.45).toFixed(1)}s vuelo` },
       startBoost: { name: 'Despegue Mega', description: 'Arranca cada partida con un supersalto.', effect: (l) => (l === 0 ? 'Inicio normal' : `+${l * 90} m al salir`) },
@@ -806,7 +806,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
     biomes: ['Manhã de Papel', 'Brisa Menta', 'Pôr do Sol', 'Neon Crepúsculo', 'Espaço Profundo', 'Singularidade'],
     upgrades: {
       jumpPower: { name: 'Calcanhar de Mola', description: 'Aumenta a força de cada salto.', effect: (l) => `+${l * 6}% altura` },
-      dashCooldown: { name: 'Turbo Impulso', description: 'Recarrega o impulso aéreo mais rápido.', effect: (l) => `${(3.2 - l * 0.35).toFixed(1)}s recarga` },
+      dashCooldown: { name: 'Turbo Impulso', description: 'Recarrega o impulso aéreo mais rápido.', effect: (l) => `${(9.6 - l * 1.05).toFixed(1)}s recarga` },
       magnetDuration: { name: 'Campo Magnético', description: 'Atrai moedas por mais tempo e alcance.', effect: (l) => `${5 + l * 2}s ativo` },
       jetpackDuration: { name: 'Combustível Extra', description: 'Prolonga o voo da mochila a jato.', effect: (l) => `${(2.4 + l * 0.45).toFixed(1)}s voo` },
       startBoost: { name: 'Largada Turbo', description: 'Comece cada partida com um supersalto.', effect: (l) => (l === 0 ? 'Início normal' : `+${l * 90} m logo de cara`) },
@@ -896,7 +896,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
     biomes: ['Papiermorgen', 'Minzbrise', 'Pfirsichabend', 'Dämmerneon', 'Tiefer Raum', 'Singularität'],
     upgrades: {
       jumpPower: { name: 'Sprungfedern', description: 'Erhöht die Sprungkraft bei jedem Abprall.', effect: (l) => `+${l * 6}% Höhe` },
-      dashCooldown: { name: 'Turbo-Schub', description: 'Lädt den Luftschub spürbar schneller auf.', effect: (l) => `${(3.2 - l * 0.35).toFixed(1)}s Cooldown` },
+      dashCooldown: { name: 'Turbo-Schub', description: 'Lädt den Luftschub spürbar schneller auf.', effect: (l) => `${(9.6 - l * 1.05).toFixed(1)}s Cooldown` },
       magnetDuration: { name: 'Magnetfeld', description: 'Zieht Münzen länger und weiter an.', effect: (l) => `${5 + l * 2}s aktiv` },
       jetpackDuration: { name: 'Raketentreibstoff', description: 'Verlängert den Flug mit dem Jetpack.', effect: (l) => `${(2.4 + l * 0.45).toFixed(1)}s Flug` },
       startBoost: { name: 'Mega-Start', description: 'Katapultiert dich direkt zu Beginn nach oben.', effect: (l) => (l === 0 ? 'Normaler Start' : `+${l * 90} m Boost`) },
@@ -986,7 +986,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
     biomes: ['Matin Papier', 'Brise Menthe', 'Pêche Solaire', 'Néon Crépuscule', 'Espace Profond', 'Singularité'],
     upgrades: {
       jumpPower: { name: 'Talons Ressort', description: 'Augmente la hauteur de chaque rebond.', effect: (l) => `+${l * 6}% hauteur` },
-      dashCooldown: { name: 'Turbo Dash', description: 'Recharge le dash aérien plus rapidement.', effect: (l) => `${(3.2 - l * 0.35).toFixed(1)}s recharge` },
+      dashCooldown: { name: 'Turbo Dash', description: 'Recharge le dash aérien plus rapidement.', effect: (l) => `${(9.6 - l * 1.05).toFixed(1)}s recharge` },
       magnetDuration: { name: 'Champ Magnétique', description: 'Attire les pièces plus loin et plus longtemps.', effect: (l) => `${5 + l * 2}s actif` },
       jetpackDuration: { name: 'Carburant Fusée', description: 'Prolonge la durée du jetpack.', effect: (l) => `${(2.4 + l * 0.45).toFixed(1)}s vol` },
       startBoost: { name: 'Méga Départ', description: 'Propulse le héros dès le début de la partie.', effect: (l) => (l === 0 ? 'Départ normal' : `+${l * 90} m direct`) },
@@ -1076,7 +1076,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
     biomes: ['Kağıt Sabahı', 'Nane Esintisi', 'Şeftali Akşamı', 'Alacakaranlık Neon', 'Derin Uzay', 'Tekillik'],
     upgrades: {
       jumpPower: { name: 'Yaylı Topuk', description: 'Her zıplamanın yüksekliğini artırır.', effect: (l) => `+%${l * 6} yükseklik` },
-      dashCooldown: { name: 'Turbo Atılma', description: 'Havada atılma süresini hızlandırır.', effect: (l) => `${(3.2 - l * 0.35).toFixed(1)}sn dolum` },
+      dashCooldown: { name: 'Turbo Atılma', description: 'Havada atılma süresini hızlandırır.', effect: (l) => `${(9.6 - l * 1.05).toFixed(1)}sn dolum` },
       magnetDuration: { name: 'Altın Mıknatısı', description: 'Altınları daha uzun süre ve uzaktan çeker.', effect: (l) => `${5 + l * 2}sn aktif` },
       jetpackDuration: { name: 'Roket Yakıtı', description: 'Roket çantası uçuş süresini uzatır.', effect: (l) => `${(2.4 + l * 0.45).toFixed(1)}sn uçuş` },
       startBoost: { name: 'Süper Başlangıç', description: 'Her oyuna dev bir zıplamayla başla.', effect: (l) => (l === 0 ? 'Normal başlangıç' : `+${l * 90} m roketle`) },

@@ -81,7 +81,7 @@ export class GameEngine {
 
   // Active abilities & buffs
   private dashTimer = 0; // remaining cooldown
-  private dashMaxCooldown = 3.2;
+  private dashMaxCooldown = 9.6;
   private dashActiveTimer = 0;
   private dashBufferTimer = 0;
   private jetpackTimer = 0;
@@ -184,7 +184,7 @@ export class GameEngine {
     this.rotation = 0;
     this.hitFlash = 0;
 
-    this.dashMaxCooldown = Math.max(1.2, 3.2 - this.progress.upgrades.dashCooldown * 0.35);
+    this.dashMaxCooldown = Math.max(3.6, 9.6 - this.progress.upgrades.dashCooldown * 1.05);
     this.dashTimer = 0;
     this.dashActiveTimer = 0;
     this.dashBufferTimer = 0;

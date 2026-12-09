@@ -16,6 +16,31 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var devScript = document.querySelector('script[src*="/src/main.tsx"]');
+        if (!devScript) return;
+        var redirected = false;
+        function goDocs() {
+          if (redirected || window.__PRYG_BUM_BOOTED__) return;
+          var p = window.location.pathname;
+          if (p.indexOf('/docs') !== -1) return;
+          redirected = true;
+          var base = p.endsWith('/') ? p : p.replace(/\/index\.html$/i, '/');
+          if (!base.endsWith('/')) base += '/';
+          window.location.replace(base + 'docs/' + window.location.search + window.location.hash);
+        }
+        devScript.addEventListener('error', goDocs);
+        fetch(devScript.getAttribute('src'), { cache: 'no-store' })
+          .then(function (res) {
+            var ct = (res.headers.get('content-type') || '').toLowerCase();
+            if (!res.ok || ct.indexOf('javascript') === -1) {
+              goDocs();
+            }
+          })
+          .catch(goDocs);
+      })();
+    </script>
   </body>
 </html>
 

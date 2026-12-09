@@ -40,7 +40,7 @@ export const UPGRADE_DEFS: UpgradeDef[] = [
     maxLevel: 5,
     baseCost: 120,
     costMultiplier: 1.75,
-    effectLabel: (lvl) => `${(3.2 - lvl * 0.35).toFixed(1)} сек откат`,
+    effectLabel: (lvl) => `${(9.6 - lvl * 1.05).toFixed(1)} сек откат`,
   },
   {
     id: 'magnetDuration',

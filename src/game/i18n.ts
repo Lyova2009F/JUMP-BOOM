@@ -149,7 +149,7 @@ export interface GameTranslations {
 const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
   en: {
     gameTitle: 'BOING-BOOM!',
-    pageTitle: 'BOING-BOOM! — Endless 2D Jumper',
+    pageTitle: 'Jump Boom (BOING-BOOM!) — Endless 2D Arcade Game',
     unitMeter: 'm',
     titleSubtitle: 'Bounce skyward, squish grumpy shapes from above, and upgrade your leap.',
     play: 'Play',
@@ -266,7 +266,7 @@ const TRANSLATIONS: Record<LanguageCode, GameTranslations> = {
 
   ru: {
     gameTitle: 'ПРЫГ-БУМ!',
-    pageTitle: 'ПРЫГ-БУМ! — Бесконечный 2D прыгун',
+    pageTitle: 'ПРЫГ-БУМ! (Jump Boom) — Бесконечная 2D игра прыгун',
     unitMeter: 'м',
     titleSubtitle: 'Прыгай всё выше, расплющивай ворчливых фигур сверху и прокачивай супер-отскок.',
     play: 'Играть',

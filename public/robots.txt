@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lyova2009f.github.io/JUMP-BOOM/sitemap.xml

@@ -67,11 +67,21 @@ export default function App() {
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
-  // Keep <title> and <html lang> synced with active language
+  // Keep <title>, <html lang>, canonical, and og:url synced
   useEffect(() => {
     const t = getTranslations(lang);
     document.title = t.pageTitle;
     document.documentElement.lang = lang;
+
+    const currentUrl = window.location.origin + window.location.pathname;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', currentUrl);
+    }
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.setAttribute('content', currentUrl);
+    }
   }, [lang]);
 
   const handleChangeLanguage = useCallback((nextLang: LanguageCode) => {

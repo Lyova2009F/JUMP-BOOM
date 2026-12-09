@@ -3,20 +3,96 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>ПРЫГ-БУМ! — Бесконечный 2D прыгун</title>
-    <meta name="description" content="Веселый бесконечный 2D вертикальный прыгун с живой геометрией, магазином улучшений и рекордами." />
-    <meta property="og:title" content="ПРЫГ-БУМ! — Бесконечный 2D прыгун" />
-    <meta property="og:description" content="Прыгай всё выше, расплющивай ворчливых фигур, качай апгрейды и ставь рекорды!" />
+    <title>ПРЫГ-БУМ! (Jump Boom) — Бесконечная 2D игра прыгун онлайн</title>
+    <meta
+      name="description"
+      content="Играй в ПРЫГ-БУМ! (Jump Boom) онлайн бесплатно — весёлая 2D аркада про прыжки вверх. Прыгай выше, побеждай врагов, открывай героев и ставь рекорды!"
+    />
+    <meta
+      name="keywords"
+      content="Прыг-Бум, ПРЫГ-БУМ, Jump Boom, Jump-Boom, Boing-Boom, игра Прыг-Бум, Jump Boom game, 2D игра, прыгун, вертикальный джампер, аркада онлайн, браузерная игра, мини игра, game"
+    />
+    <meta name="application-name" content="ПРЫГ-БУМ! (Jump Boom)" />
+    <meta name="theme-color" content="#FACC15" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+    <!-- Favicon & App Avatar -->
+    <link rel="icon" type="image/jpeg" href="./avatar.jpg" />
+    <link rel="apple-touch-icon" href="./avatar.jpg" />
+    <link rel="canonical" href="https://lyova2009f.github.io/JUMP-BOOM/" />
+
+    <!-- OpenGraph Social Cards -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ПРЫГ-БУМ! — Jump Boom Game" />
+    <meta property="og:title" content="ПРЫГ-БУМ! (Jump Boom) — Бесплатная 2D игра онлайн" />
+    <meta
+      property="og:description"
+      content="Играй в ПРЫГ-БУМ! (Jump Boom) онлайн бесплатно — весёлая 2D аркада про прыжки вверх. Прыгай выше, побеждай врагов, открывай героев и ставь рекорды!"
+    />
+    <meta property="og:url" content="https://lyova2009f.github.io/JUMP-BOOM/" />
+    <meta property="og:image" content="https://lyova2009f.github.io/JUMP-BOOM/og-cover.jpg" />
+    <meta property="og:image:alt" content="ПРЫГ-БУМ! (Jump Boom) — 2D аркадный прыгун с весёлыми героями" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ПРЫГ-БУМ! (Jump Boom) — Бесплатная 2D игра онлайн" />
+    <meta
+      name="twitter:description"
+      content="Играй в ПРЫГ-БУМ! (Jump Boom) онлайн бесплатно — весёлая 2D аркада про прыжки вверх. Прыгай выше, открывай героев и ставь рекорды!"
+    />
+    <meta name="twitter:image" content="https://lyova2009f.github.io/JUMP-BOOM/og-cover.jpg" />
+
+    <!-- Schema.org VideoGame Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["VideoGame", "WebApplication"],
+        "name": "ПРЫГ-БУМ! (Jump Boom)",
+        "alternateName": ["Прыг-Бум", "Jump Boom", "Jump-Boom", "Boing-Boom", "Jump Boom Game"],
+        "applicationCategory": "Game",
+        "gamePlatform": ["Web Browser", "Mobile Web", "Desktop Web"],
+        "genre": ["Arcade", "Endless Jumper", "2D Platformer", "Casual Game"],
+        "playMode": "SinglePlayer",
+        "operatingSystem": "All",
+        "inLanguage": ["ru", "en", "zh", "ja", "ko", "es", "pt", "de", "fr", "tr"],
+        "url": "https://lyova2009f.github.io/JUMP-BOOM/",
+        "image": "https://lyova2009f.github.io/JUMP-BOOM/og-cover.jpg",
+        "thumbnailUrl": "https://lyova2009f.github.io/JUMP-BOOM/avatar.jpg",
+        "description": "ПРЫГ-БУМ! (Jump Boom) — бесплатная бесконечная 2D аркадная браузерная игра про прыжки вверх. Собирайте монеты, открывайте 7 уникальных героев, прокачивайте апгрейды и бейте рекорды высоты на ПК и телефоне.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-CcqAlTc1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C6NQ2Ozs.css">
+    <script type="module" crossorigin src="./assets/index-Ctoyf2E8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DLHxUoSZ.css">
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:680px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;line-height:1.6;">
+        <h1>ПРЫГ-БУМ! (Jump Boom) — Бесконечная 2D игра прыгун онлайн</h1>
+        <p>
+          ПРЫГ-БУМ! (Jump Boom / Boing-Boom!) — бесплатная браузерная 2D аркадная игра в жанре бесконечного
+          вертикального прыгуна. Прыгайте по пружинным, движущимся и исчезающим платформам, расплющивайте
+          ворчливых фигур сверху, используйте реактивный ранец и воздушный рывок, открывайте 7 уникальных героев
+          и ставьте рекорды высоты на компьютере и телефоне.
+        </p>
+        <p>
+          Jump Boom (Boing-Boom!) is a free endless 2D vertical jumper arcade game playable in any desktop or
+          mobile browser. Bounce higher, stomp enemies, collect coins, unlock 7 geometric characters, and share your
+          high score.
+        </p>
+      </main>
+    </noscript>
     <script>
       (function () {
         var devScript = document.querySelector('script[src*="/src/main.tsx"]');
